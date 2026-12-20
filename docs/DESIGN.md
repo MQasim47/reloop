@@ -23,9 +23,19 @@ a copper accent that marks the action, and one electric lime that only appears w
 | Warning | `#85550E` / dark `#E9B45C` | Pending, waiting states |
 | Info | `#3E4C9B` / dark `#9DB0F0` | Neutral info |
 
-Material colours (category tiles and charts) are muted, earthy and distinct, and are never Spark:
-plastic `#2F6F8F` (teal-blue), paper `#B08A3E` (ochre), metal `#6B6F7A` (graphite),
-glass `#4F8A7B` (sea-glass), e-waste `#8A4F7D` (plum). Each has a lighter dark-theme variant.
+Material colours (category tiles and charts) are distinct hues that are never Spark or Copper. In chart order:
+
+| Material | Light | Dark |
+|---|---|---|
+| Plastic | `#2F74C0` blue | `#4C8FE0` |
+| Paper & cardboard | `#B07A12` ochre | `#C98F22` |
+| Metal | `#6A55C8` violet | `#9887EF` |
+| Glass | `#13896F` sea-green | `#13866A` |
+| E-waste | `#8E2A64` plum | `#E46CA6` |
+
+Both sets pass a colour-vision check in this order (lightness band, chroma floor, adjacent-pair
+colour-blind separation ΔE ≥ 8, normal-vision ΔE ≥ 15, ≥ 3:1 on the raised card surface). Charts
+also label materials in a legend and tooltip, so colour is never the only cue.
 
 ### Contrast (WCAG AA) — checked in `web/lib/design/contrast.test.ts`
 - Ink on Bone 16.7:1, Muted `#5E5A6E` on Bone 5.8:1, on Mist 4.9:1.

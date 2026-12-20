@@ -59,3 +59,7 @@ Decisions made while building the web product without a live product owner. Each
 20. **Theme is stored in `localStorage`** and applied by a tiny inline script before paint.
 21. **Field borders use "Stone" `#8A8070`** instead of Mist, because Mist borders on Bone are 1.3:1 and form
     fields need 3:1 (WCAG 1.4.11).
+22. **Material colours were re-stepped for charts.** The first earthy set read as grey, and metal and glass
+    could not be told apart under deuteranopia. The new set keeps the hue families where it can
+    (plastic blue, paper ochre, glass green, e-waste plum) and moves metal to violet, because a grey
+    "graphite" cannot carry identity in a stacked chart. Both themes pass the validator; see DESIGN.md.

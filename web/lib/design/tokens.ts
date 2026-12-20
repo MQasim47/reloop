@@ -29,11 +29,11 @@ export const palette = {
 } as const;
 
 export const categoryColors: Record<CategoryId, { light: string; dark: string }> = {
-  plastic: { light: "#2F6F8F", dark: "#7FB6D3" },
-  paper: { light: "#9A7430", dark: "#D9B46A" },
-  metal: { light: "#6B6F7A", dark: "#A9ADB8" },
-  glass: { light: "#4F8A7B", dark: "#8CC7B6" },
-  ewaste: { light: "#8A4F7D", dark: "#C990BC" },
+  plastic: { light: "#2F74C0", dark: "#4C8FE0" },
+  paper: { light: "#B07A12", dark: "#C98F22" },
+  metal: { light: "#6A55C8", dark: "#9887EF" },
+  glass: { light: "#13896F", dark: "#13866A" },
+  ewaste: { light: "#8E2A64", dark: "#E46CA6" },
 };
 
 /** WCAG relative luminance of a #RRGGBB colour. */

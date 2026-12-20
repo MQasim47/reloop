@@ -130,6 +130,7 @@ export function createLocalRepository(): Repository {
         return mutate((db) => {
           const p = findPickup(db, pickupId);
           if (actor.role === "household" && p.householdId !== actor.id) throw new RepoError("forbidden");
+          if (actor.role === "collector" && p.collectorId !== actor.id) throw new RepoError("forbidden");
           const next = transition(p, "CANCELLED", actor, now(), reason);
           replacePickup(db, next);
           const other = actor.role === "household" ? p.collectorId : p.householdId;
