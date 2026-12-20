@@ -1,9 +1,5 @@
-import Link from "next/link";
+import { Landing } from "@/components/site/landing";
 
-export default function Home() {
-  return (
-    <main className="grid min-h-dvh place-items-center">
-      <Link href="/sign-in" className="text-copper-fg underline">Sign in</Link>
-    </main>
-  );
+export default function HomePage() {
+  return <Landing />;
 }

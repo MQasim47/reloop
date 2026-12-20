@@ -216,6 +216,9 @@
     letter-spacing: 0 !important;
     text-transform: none !important;
   }
+  /* Nastaliq has no italic; synthetic slant looks broken. Display sizes run large. */
+  :lang(ur) .italic { font-style: normal !important; }
+  :lang(ur) .ur-shrink { font-size: 0.8em; }
   :lang(ur) .leading-tight, :lang(ur) .leading-none, :lang(ur) .leading-snug {
     line-height: 1.9 !important;
   }
