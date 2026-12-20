@@ -15,7 +15,7 @@ import type {
 } from "@/lib/domain/types";
 
 /** Bump when the shape changes; stored data with another version is reseeded. */
-export const DB_VERSION = 3;
+export const DB_VERSION = 4;
 
 export interface Db {
   version: number;

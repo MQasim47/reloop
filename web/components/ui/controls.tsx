@@ -69,7 +69,7 @@ export function Segmented<T extends string>({
 }) {
   const id = useId();
   return (
-    <div role="radiogroup" aria-label={label} className={cn("scrollbar-none inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1", className)}>
+    <div role="radiogroup" aria-label={label} className={cn("scrollbar-none inline-flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1", className)}>
       {options.map((o) => {
         const active = o.value === value;
         return (

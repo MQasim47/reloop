@@ -21,6 +21,14 @@ describe("seed data", () => {
     expect(db.pickups.every((p) => Date.parse(p.createdAt) < now.getTime())).toBe(true);
   });
 
+  it("gives every pickup, batch and user a unique code or id", () => {
+    const unique = (xs: string[]) => new Set(xs).size === xs.length;
+    expect(unique(db.pickups.map((p) => p.code))).toBe(true);
+    expect(unique(db.pickups.map((p) => p.id))).toBe(true);
+    expect(unique(db.batches.map((b) => b.code))).toBe(true);
+    expect(unique(db.users.map((u) => u.id))).toBe(true);
+  });
+
   it("has one demo account per role", () => {
     for (const id of Object.values(DEMO_USERS)) expect(db.users.some((u) => u.id === id)).toBe(true);
   });

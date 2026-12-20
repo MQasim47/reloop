@@ -224,7 +224,11 @@ export function createSeed(now: Date = new Date()): Db {
   /* ── Pickups ── */
   const pickups: Pickup[] = [];
   let codeCounter = 4100;
-  const nextCode = () => `RL-${codeCounter++ + Math.floor(rnd() * 7)}`;
+  /** Strictly increasing with small random gaps, so codes look real and never repeat. */
+  const nextCode = () => {
+    codeCounter += 1 + Math.floor(rnd() * 4);
+    return `RL-${codeCounter}`;
+  };
   const householdById = new Map(HOUSEHOLDS.map((h) => [h.id, h]));
   const verifiedCollectors = COLLECTORS.filter((c) => c.verification === "verified");
 

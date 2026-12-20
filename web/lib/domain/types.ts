@@ -3,7 +3,8 @@
  * same shapes travel over a future HTTP API unchanged.
  */
 
-export type Role = "household" | "collector" | "recycler" | "admin";
+export const ROLES = ["household", "collector", "recycler", "admin"] as const;
+export type Role = (typeof ROLES)[number];
 
 export const CATEGORY_IDS = ["plastic", "paper", "metal", "glass", "ewaste"] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
