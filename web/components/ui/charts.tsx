@@ -256,7 +256,7 @@ export function MaterialShare({ title, totals, format }: { title: ReactNode; tot
   );
   return (
     <ChartFrame title={title} table={list}>
-      <div className="grid items-center gap-4 sm:grid-cols-[160px_1fr]">
+      <div className="grid items-center gap-4">
         <ResponsiveContainer width="100%" height={160}>
           <PieChart>
             <Pie data={data} dataKey="v" nameKey="c" innerRadius={48} outerRadius={76} paddingAngle={1} stroke="var(--raised)" strokeWidth={2} isAnimationActive={false}>
