@@ -1,0 +1,996 @@
+{
+  "@@locale": "en",
+  "actionContinue": "Continue",
+  "actionBack": "Back",
+  "actionCancel": "Cancel",
+  "actionRetry": "Try again",
+  "actionDone": "Done",
+  "actionSave": "Save",
+  "actionClose": "Close",
+  "actionSkip": "Skip",
+  "actionEdit": "Edit",
+  "actionRemove": "Remove",
+  "actionCall": "Call",
+  "actionSeeAll": "See all",
+  "unitKg": "{value} kg",
+  "@unitKg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitPkr": "Rs {value}",
+  "@unitPkr": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitPoints": "{value} pts",
+  "@unitPoints": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitRate": "Rs {rate}/kg",
+  "@unitRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "earlier": "Earlier",
+  "justNow": "Just now",
+  "minutesAgo": "{n, plural, =1{1 min ago} other{{n} min ago}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{n, plural, =1{1 day ago} other{{n} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nPickups": "{n, plural, =0{No pickups} =1{1 pickup} other{{n} pickups}}",
+  "@nPickups": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "errorTitle": "Couldn't load this",
+  "errorNetwork": "We couldn't reach {appName}. Check your connection and try again.",
+  "@errorNetwork": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorInvalidOtp": "That code doesn't match. Check the SMS and try again.",
+  "errorInvalidPhone": "Enter a valid mobile number, like 0300 1234567.",
+  "errorInsufficientPoints": "You don't have enough points for this coupon yet.",
+  "errorOutOfStock": "This coupon has run out.",
+  "errorAlreadyTaken": "Another collector accepted this pickup first.",
+  "errorCannotCancel": "This pickup can no longer be cancelled.",
+  "languageTitle": "Choose your language",
+  "languageSubtitle": "You can change this any time in Profile.",
+  "languageEnglish": "English",
+  "languageUrdu": "اردو",
+  "onboard1Title": "Your scrap has value",
+  "onboard1Body": "Book a pickup for plastic, paper, metal, glass or e-waste. A verified kabari comes to your door.",
+  "onboard2Title": "Weighed in front of you",
+  "onboard2Body": "Your collector weighs everything on the spot. You check the weight in the app before you're paid in cash.",
+  "onboard3Title": "Close the loop, earn rewards",
+  "onboard3Body": "Follow your waste until it reaches a recycler. When the loop closes, you earn points for coupons from shops in {city}.",
+  "@onboard3Body": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardNext": "Next",
+  "onboardStart": "Get started",
+  "phoneTitle": "Your mobile number",
+  "phoneSubtitle": "We'll send a 6-digit code by SMS.",
+  "phoneLabel": "Mobile number",
+  "sendCode": "Send code",
+  "demoAccountsTitle": "Sample accounts",
+  "demoAccountsBody": "Household 0300 1234567 · Collector 0301 7654321 · Pending collector 0303 5551234. Any other number creates a new account.",
+  "otpTitle": "Enter the code",
+  "otpSubtitle": "Sent to {phone}.",
+  "@otpSubtitle": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpDemoHint": "Sample code: {code}",
+  "@otpDemoHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "otpResend": "Resend code",
+  "otpResendIn": "Resend in {seconds}s",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "otpResent": "A new code is on its way.",
+  "otpVerify": "Verify",
+  "otpChangeNumber": "Change number",
+  "roleTitle": "How will you use {appName}?",
+  "@roleTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "roleHousehold": "I have waste",
+  "roleHouseholdBody": "Book pickups for my home or shop and earn rewards.",
+  "roleCollector": "I am a collector",
+  "roleCollectorBody": "Collect from households near me and deliver batches to recyclers.",
+  "detailsTitle": "About you",
+  "nameLabel": "Full name",
+  "nameHint": "e.g. Sana Memon",
+  "nameError": "Please enter your name.",
+  "businessToggle": "This is a shop or business",
+  "businessNameLabel": "Business name",
+  "businessNameHint": "e.g. Shaikh General Store",
+  "createAccount": "Create account",
+  "collectorDetailsTitle": "Collector details",
+  "collectorDetailsBody": "We verify every collector before they can accept pickups. This usually takes one working day.",
+  "vehicleLabel": "How do you carry waste?",
+  "vehicleRickshaw": "Loader rickshaw",
+  "vehicleCart": "Donkey cart",
+  "vehicleBike": "Motorcycle with cart",
+  "vehicleHandcart": "Handcart",
+  "areaLabel": "Main area",
+  "cnicLabel": "Last 4 digits of your CNIC",
+  "cnicError": "Enter 4 digits.",
+  "submitApplication": "Submit for verification",
+  "navHome": "Home",
+  "navPickups": "Pickups",
+  "navRewards": "Rewards",
+  "navProfile": "Profile",
+  "navToday": "Today",
+  "navBatches": "Batches",
+  "navEarnings": "Earnings",
+  "catPlastic": "Plastic",
+  "catPaper": "Paper & cardboard",
+  "catMetal": "Metal",
+  "catGlass": "Glass",
+  "catEwaste": "E-waste",
+  "catPlasticHint": "Bottles, containers, shoppers",
+  "catPaperHint": "Newspaper, books, cartons",
+  "catMetalHint": "Iron, steel, aluminium, utensils",
+  "catGlassHint": "Bottles and jars",
+  "catEwasteHint": "Phones, chargers, cables, small appliances",
+  "statusRequested": "Requested",
+  "statusAccepted": "Accepted",
+  "statusCollected": "Weighed",
+  "statusConfirmed": "Confirmed",
+  "statusInBatch": "In batch",
+  "statusDelivered": "Delivered",
+  "statusRewarded": "Rewarded",
+  "statusCancelled": "Cancelled",
+  "statusDisputed": "Disputed",
+  "statusRequestedBody": "Finding a collector near you",
+  "statusAcceptedBody": "{name} will come in your time slot",
+  "@statusAcceptedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statusCollectedBody": "Check the weight and confirm",
+  "statusConfirmedBody": "Paid in cash. Waiting to be batched",
+  "statusInBatchBody": "On its way to a recycler with other pickups",
+  "statusDeliveredBody": "Received by the recycler",
+  "statusRewardedBody": "Loop closed. Points added",
+  "statusCancelledBody": "This pickup was cancelled",
+  "statusDisputedBody": "You asked for a re-weigh",
+  "loopStep": "Step {step} of 7",
+  "@loopStep": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "loopClosed": "Loop closed",
+  "loopA11y": "Pickup progress: {status}, step {step} of 7",
+  "@loopA11y": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingMorning": "Good morning, {name}",
+  "@homeGreetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingAfternoon": "Good afternoon, {name}",
+  "@homeGreetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingEvening": "Good evening, {name}",
+  "@homeGreetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBookTitle": "Book a pickup",
+  "homeBookBody": "We'll find a verified collector nearby.",
+  "homeActiveTitle": "In progress",
+  "homeNeedsYou": "Needs your confirmation",
+  "homeConfirmCta": "Check weight",
+  "homeTrackCta": "Track",
+  "homePoints": "Your points",
+  "homeRedeem": "Redeem",
+  "homeImpactTitle": "Your impact",
+  "homeImpactKg": "recycled with {appName}",
+  "@homeImpactKg": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "homeImpactCo2": "≈ {value} kg CO₂ avoided",
+  "@homeImpactCo2": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeImpactCash": "{value} earned in cash",
+  "@homeImpactCash": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoActive": "Nothing in progress",
+  "homeNoActiveBody": "Book a pickup when your scrap is ready. Most are collected the same day.",
+  "homeRates": "Today's rates",
+  "homeRatesBody": "What collectors pay in {city}, per kg",
+  "@homeRatesBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNotifications": "Notifications",
+  "bookTitle": "Book a pickup",
+  "bookStepWhat": "What do you have?",
+  "bookStepWhatBody": "Pick one or more and estimate the weight. The collector weighs it exactly.",
+  "bookStepWhere": "Where should we come?",
+  "bookStepWhen": "When suits you?",
+  "bookStepExtras": "Anything else?",
+  "bookStepReview": "Review your pickup",
+  "bookStepOf": "Step {step} of {total}",
+  "@bookStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "bookEstimate": "Estimated weight",
+  "bookEstimatedValue": "Estimated value",
+  "bookEstimatedValueHint": "The final amount depends on the weight measured at your door.",
+  "bookSelectAtLeastOne": "Choose at least one material.",
+  "bookAddAddress": "Add a new address",
+  "bookMapHint": "The collector gets directions to this pin.",
+  "bookNoSlots": "No time slots left in the next few days. Please try again tomorrow.",
+  "bookPhoto": "Add a photo",
+  "bookPhotoBody": "Helps the collector bring the right vehicle.",
+  "bookPhotoCamera": "Take a photo",
+  "bookPhotoGallery": "Choose from gallery",
+  "bookPhotoRemove": "Remove photo",
+  "bookPhotoFailed": "Couldn't open the camera or gallery.",
+  "bookNotes": "Notes for the collector",
+  "bookNotesHint": "e.g. Cartons are on the roof. Ring twice.",
+  "bookConfirm": "Request pickup",
+  "bookSuccessTitle": "Pickup requested",
+  "bookSuccessBody": "We're finding a collector near {area}. You'll get a notification when someone accepts.",
+  "@bookSuccessBody": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "bookTrack": "Track pickup",
+  "bookBackHome": "Back to home",
+  "bookDiscardTitle": "Leave without booking?",
+  "bookDiscardBody": "What you've entered will be lost.",
+  "bookDiscardLeave": "Leave",
+  "bookDiscardStay": "Keep booking",
+  "addressTitle": "New address",
+  "addressLabelField": "Save as",
+  "addressLabelHome": "Home",
+  "addressLabelShop": "Shop",
+  "addressLabelOther": "Other",
+  "addressLine": "House / shop and street",
+  "addressLineHint": "e.g. House 14, Street 3",
+  "addressLineError": "Enter your house or shop and street.",
+  "addressArea": "Area",
+  "addressLandmark": "Nearby landmark (optional)",
+  "addressLandmarkHint": "e.g. Near Jamia Masjid Bilal",
+  "addressSave": "Save address",
+  "addressesTitle": "Saved addresses",
+  "addressesEmpty": "No saved addresses",
+  "addressesEmptyBody": "Add your home or shop so booking takes seconds.",
+  "addressRemoveTitle": "Remove this address?",
+  "addressSaved": "Address saved",
+  "pickupTitle": "Pickup {code}",
+  "@pickupTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupItems": "Materials",
+  "pickupEstimated": "Estimated {kg}",
+  "@pickupEstimated": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupCollector": "Your collector",
+  "pickupCollectorPending": "Your collector's details appear here once someone accepts.",
+  "pickupTimeline": "Timeline",
+  "pickupSlot": "Time slot",
+  "pickupAddress": "Address",
+  "pickupNotes": "Notes",
+  "pickupPhoto": "Photo",
+  "pickupCancel": "Cancel pickup",
+  "pickupCancelTitle": "Cancel this pickup?",
+  "pickupCancelBody": "Your collector will be told. You can book again any time.",
+  "pickupCancelKeep": "Keep pickup",
+  "pickupCancelled": "Pickup cancelled",
+  "pickupConfirmCta": "Check and confirm weight",
+  "pickupPointsEarned": "+{points} pts",
+  "@pickupPointsEarned": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupPaidCash": "Paid in cash",
+  "collectorVerified": "Verified collector",
+  "collectorStats": "{rating} rating · {count} pickups",
+  "@collectorStats": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "weighTitle": "Confirm the weight",
+  "weighSubtitle": "{name} weighed your materials. Check the scale before you accept the cash.",
+  "@weighSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weighEstimate": "You estimated {kg}",
+  "@weighEstimate": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "weighTotalWeight": "Total weight",
+  "weighCashToReceive": "Cash to receive",
+  "weighFormula": "{kg} × {rate}",
+  "@weighFormula": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "weighConfirm": "Weight is correct",
+  "weighDispute": "Something's wrong",
+  "weighConfirmedTitle": "Confirmed",
+  "weighConfirmedBody": "Collect {amount} in cash from {name}. We'll tell you when your waste reaches the recycler.",
+  "@weighConfirmedBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weighReceipt": "Weighing receipt",
+  "weighDisputedBanner": "You disputed this weight: {reason}",
+  "@weighDisputedBanner": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeTitle": "What's wrong?",
+  "disputeBody": "The collector will re-weigh in front of you. Nothing is final until you agree.",
+  "disputeReasonLower": "The scale showed more",
+  "disputeReasonRate": "The rate isn't what we agreed",
+  "disputeReasonItems": "Some items are missing",
+  "disputeReasonOther": "Something else",
+  "disputeOtherHint": "Tell us what happened",
+  "disputeSubmit": "Send",
+  "disputeSent": "Sent. Your collector will re-weigh.",
+  "historyTitle": "Your pickups",
+  "filterAll": "All",
+  "filterActive": "Active",
+  "filterCompleted": "Completed",
+  "filterCancelled": "Cancelled",
+  "historyEmpty": "No pickups yet",
+  "historyEmptyBody": "Your first pickup takes under a minute to book.",
+  "historyEmptyFiltered": "Nothing here",
+  "historyEmptyFilteredBody": "No pickups match this filter.",
+  "rewardsTitle": "Rewards",
+  "rewardsBalance": "Points balance",
+  "rewardsHowTitle": "How you earn",
+  "rewardsHowBody": "Points are added when your waste reaches a recycler, so every point is a closed loop.",
+  "rewardsPerKg": "{points} pts per kg",
+  "@rewardsPerKg": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsLoopBonus": "+{points} for every closed loop",
+  "@rewardsLoopBonus": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsWelcome": "+{points} welcome bonus",
+  "@rewardsWelcome": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsCatalogue": "Coupons near you",
+  "rewardsMyCoupons": "My coupons",
+  "rewardsHistory": "Points history",
+  "rewardsRedeem": "Redeem for {points} pts",
+  "@rewardsRedeem": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsNeedMore": "{points} more pts needed",
+  "@rewardsNeedMore": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsRedeemTitle": "Redeem this coupon?",
+  "rewardsRedeemBody": "{points} points will be deducted. The coupon is valid for {days} days.",
+  "@rewardsRedeemBody": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsRedeemed": "Coupon ready",
+  "rewardsShowCode": "Show this code at {business}.",
+  "@rewardsShowCode": {
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsValidUntil": "Valid until {date}",
+  "@rewardsValidUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsExpired": "Expired",
+  "rewardsActive": "Active",
+  "rewardsLeft": "{n, plural, =1{Only 1 left} other{{n} left}}",
+  "@rewardsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsNoCoupons": "No coupons yet",
+  "rewardsNoCouponsBody": "Redeem points for discounts at shops in {city}.",
+  "@rewardsNoCouponsBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsNoHistory": "No points yet",
+  "rewardsNoHistoryBody": "Your first closed loop adds points here.",
+  "rewardsTerms": "Terms",
+  "ledgerEarned": "Pickup {code}",
+  "@ledgerEarned": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerBonus": "Welcome bonus",
+  "couponFood": "Food",
+  "couponGrocery": "Grocery",
+  "couponPharmacy": "Pharmacy",
+  "couponEducation": "Books & school",
+  "couponServices": "Services",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAll": "Mark all read",
+  "notificationsEmpty": "You're all caught up",
+  "notificationsEmptyBody": "We'll let you know when something moves.",
+  "notifAccepted": "{code} accepted",
+  "@notifAccepted": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAcceptedBody": "A collector will come in your time slot.",
+  "notifWeight": "Weight recorded for {code}",
+  "@notifWeight": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWeightBody": "Check and confirm {amount}.",
+  "@notifWeightBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifConfirmed": "{code} confirmed",
+  "@notifConfirmed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifConfirmedBody": "The household confirmed {amount}.",
+  "@notifConfirmedBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDisputed": "{code} disputed",
+  "@notifDisputed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDisputedBody": "The household asked for a re-weigh.",
+  "notifDelivered": "{code} delivered",
+  "@notifDelivered": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDeliveredBody": "Your waste reached the recycler.",
+  "notifPoints": "+{points} points",
+  "@notifPoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPointsBody": "The loop closed on {code}.",
+  "@notifPointsBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCoupon": "Coupon redeemed",
+  "notifCouponBody": "Find it in My coupons.",
+  "notifNewRequest": "New request nearby",
+  "notifNewRequestBody": "{code} is waiting for a collector.",
+  "@notifNewRequestBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatch": "Batch received",
+  "notifBatchBody": "The recycler confirmed your batch.",
+  "notifVerification": "Application received",
+  "notifVerificationBody": "We'll verify your details within one working day.",
+  "profileTitle": "Profile",
+  "profileLanguage": "Language",
+  "profileTheme": "Appearance",
+  "themeSystem": "Match phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "profileAddresses": "Saved addresses",
+  "profileHelp": "Help & support",
+  "profileSignOut": "Sign out",
+  "profileSignOutTitle": "Sign out of {appName}?",
+  "@profileSignOutTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMemberSince": "Member since {date}",
+  "@profileMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEditName": "Edit name",
+  "profileNameSaved": "Name updated",
+  "profileVersion": "Version {version}",
+  "@profileVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSettings": "Settings",
+  "profileAccount": "Account",
+  "helpTitle": "Help & support",
+  "helpBody": "Our team in {city} answers 9 am to 7 pm, Monday to Saturday.",
+  "@helpBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "helpCall": "Call support",
+  "helpWhatsApp": "WhatsApp",
+  "helpFaq": "Common questions",
+  "faq1q": "How is the rate decided?",
+  "faq1a": "Rates follow the {city} scrap market and are shown before you book. The collector records the rate with the weight, so you see the exact amount before accepting cash.",
+  "@faq1a": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "faq2q": "What if the weight looks wrong?",
+  "faq2a": "Tap “Something's wrong” on the confirmation screen. The collector re-weighs in front of you, and nothing is final until you agree.",
+  "faq3q": "When do I get points?",
+  "faq3a": "When the recycler confirms they received the batch your waste travelled in. You'll get a notification.",
+  "faq4q": "Do you take wet or mixed waste?",
+  "faq4a": "No. Keep materials dry and separated. Food and medical waste are not collected.",
+  "faq5q": "Is payment made in the app?",
+  "faq5a": "No. You're always paid in cash at your door. The app keeps a record of the weight, rate and amount.",
+  "demoTitle": "Demo tools",
+  "demoBody": "These controls only exist while the app runs on sample data.",
+  "demoSwitchAccount": "Switch account",
+  "demoHousehold": "Household",
+  "demoCollector": "Verified collector",
+  "demoPendingCollector": "Collector awaiting verification",
+  "demoFailure": "Simulated network failures",
+  "demoFailureOff": "Off",
+  "demoPartnerTitle": "Recycling partner",
+  "demoPartnerBody": "Partners confirm batches from the web portal. Use this to simulate it.",
+  "demoConfirmBatch": "Simulate partner receipt",
+  "demoBatchConfirmed": "Partner confirmed {code}",
+  "@demoBatchConfirmed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "demoApprove": "Approve this collector",
+  "cVerifyTitle": "We're checking your details",
+  "cVerifyBody": "Our field team checks your CNIC and visits your area. You can accept pickups once you're approved, usually within one working day.",
+  "cVerifyStep1": "Application received",
+  "cVerifyStep2": "CNIC check",
+  "cVerifyStep3": "Field visit",
+  "cVerifyStep4": "Ready to collect",
+  "cVerifyCall": "Call us",
+  "cVerifyRefresh": "Check status",
+  "cVerifyStillPending": "Still being checked. We will call you.",
+  "cOnline": "Online",
+  "cOffline": "Offline",
+  "cOnlineBody": "You're receiving requests",
+  "cOfflineBody": "Go online to see requests near you",
+  "cGoOnline": "Go online",
+  "cNearby": "Requests near you",
+  "cNearbyEmpty": "No requests right now",
+  "cNearbyEmptyBody": "New requests appear here. Stay online.",
+  "cKmAway": "{km} km away",
+  "@cKmAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "cMyPickups": "My pickups",
+  "cToday": "Collected today",
+  "cTodayEmpty": "Nothing collected yet today",
+  "cAccept": "Accept",
+  "cDecline": "Not now",
+  "cAccepted": "Accepted. Go to {area}.",
+  "@cAccepted": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "cRequestTitle": "Request {code}",
+  "@cRequestTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cSlot": "Come between",
+  "cEstimated": "Estimated",
+  "cEstimatedValue": "You'll pay about",
+  "cHousehold": "Household",
+  "cBusiness": "Shop",
+  "cDirections": "Directions",
+  "cCallUser": "Call",
+  "cStartWeighing": "Weigh materials",
+  "cWeighTitle": "Weigh materials",
+  "cWeighBody": "Put each material on the scale and enter the reading.",
+  "cWeightKg": "Weight (kg)",
+  "cRate": "Rate per kg",
+  "cTotalToPay": "Pay in cash",
+  "cSubmitWeights": "Send to household",
+  "cWeightMissing": "Enter a weight for every material.",
+  "cWaitingTitle": "Waiting for {name}",
+  "@cWaitingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cWaitingBody": "Show the reading to the household. They confirm on their phone, then you pay {amount} in cash.",
+  "@cWaitingBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cConfirmedTitle": "Confirmed by household",
+  "cConfirmedBody": "Pay {amount} in cash. This pickup is ready to batch.",
+  "@cConfirmedBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cDisputedTitle": "Household wants a re-weigh",
+  "cDisputedBody": "Reason: {reason}. Weigh again together and send.",
+  "@cDisputedBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "cReweigh": "Weigh again",
+  "cBatchesTitle": "Batches",
+  "cCreateBatch": "Create batch",
+  "cBatchableTitle": "Ready to batch",
+  "cBatchableBody": "Confirmed pickups grouped by material.",
+  "cBatchableEmpty": "Nothing to batch",
+  "cBatchableEmptyBody": "Confirmed pickups appear here, grouped by material.",
+  "cChooseMaterial": "Material",
+  "cChoosePartner": "Deliver to",
+  "cPartnerPays": "Pays {rate}",
+  "@cPartnerPays": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "cBatchCreate": "Create batch",
+  "cBatchCreated": "Batch {code} created",
+  "@cBatchCreated": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cBatchTitle": "Batch {code}",
+  "@cBatchTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cBatchShowCode": "Show this at the recycler",
+  "cBatchShortCode": "Or read out this code",
+  "cBatchReady": "Ready",
+  "cBatchTransit": "On the way",
+  "cBatchReceived": "Received",
+  "cBatchMarkTransit": "I'm leaving for the recycler",
+  "cBatchReceivedOn": "Received {date} · {kg} at the gate",
+  "@cBatchReceivedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "cBatchLines": "Pickups in this batch",
+  "cBatchValue": "Partner pays",
+  "cBatchesEmpty": "No batches yet",
+  "cBatchesEmptyBody": "Create one when you have confirmed pickups.",
+  "cEarningsTitle": "Earnings",
+  "cEarningsWeek": "Last 7 days",
+  "cEarningsMargin": "Your earnings",
+  "cEarningsReceived": "From recyclers",
+  "cEarningsPaid": "Paid to households",
+  "cEarningsPending": "Not sold yet (est.)",
+  "cEarningsKg": "Collected",
+  "cEarningsDaily": "Day by day",
+  "cEarningsDayEmpty": "No pickups",
+  "cProfileVehicle": "Vehicle",
+  "cProfileArea": "Area",
+  "cProfileRating": "Rating",
+  "cProfilePickups": "Pickups done",
+  "cProfileCnic": "CNIC ending {digits}",
+  "@cProfileCnic": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "cEarningsSales": "Batches sold",
+  "cDirectionsFailed": "Couldn't open maps on this phone.",
+  "cWeighProgress": "{done} of {total} weighed",
+  "@cWeighProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "cNoPartner": "No recycling partner takes this material yet.",
+  "cGoToBatches": "Go to batches",
+  "cOnlineToggle": "Receive new requests",
+  "cBatchSteps": "Handover",
+  "cPartnerHours": "Open {hours}",
+  "@cPartnerHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "cTotalKg": "Total weight",
+  "cEarningsEmpty": "No earnings yet this week",
+  "cEarningsEmptyBody": "Complete pickups and deliver batches to see earnings here.",
+  "cRateChange": "Change rate"
+}
