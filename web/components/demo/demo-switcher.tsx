@@ -55,14 +55,14 @@ export function DemoSwitcher() {
           <button
             type="button"
             data-testid="demo-switcher"
-            className="fixed end-4 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 flex h-11 items-center gap-2 rounded-full bg-ink ps-2 pe-3.5 text-sm font-semibold text-bone shadow-e2 ring-1 ring-white/10 transition-transform hover:-translate-y-0.5 lg:bottom-6"
+            className="fixed end-4 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 flex h-11 items-center gap-2 rounded-full bg-ink ps-2 pe-2 sm:pe-3.5 text-sm font-semibold text-bone shadow-e2 ring-1 ring-white/10 transition-transform hover:-translate-y-0.5 lg:bottom-6"
             aria-label={t("demo.switcherTitle")}
           >
             <span className="grid size-7 place-items-center rounded-full bg-[var(--color-brand-copper)] text-ink">
               <Current className="size-4" aria-hidden />
             </span>
-            <span>{role ? t(`roles.${role}`) : t("demo.badge")}</span>
-            <ChevronUp className={cn("size-4 opacity-60 transition-transform", open && "rotate-180")} aria-hidden />
+            <span className="hidden sm:inline">{role ? t(`roles.${role}`) : t("demo.badge")}</span>
+            <ChevronUp className={cn("hidden size-4 opacity-60 transition-transform sm:block", open && "rotate-180")} aria-hidden />
           </button>
         </Popover.Trigger>
         <Popover.Portal>

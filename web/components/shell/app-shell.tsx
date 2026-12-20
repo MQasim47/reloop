@@ -211,7 +211,8 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-6 bg-panel px-4 py-6 text-on-panel lg:flex">
+      <div className="hidden bg-panel lg:block">
+      <aside className="sticky top-0 flex h-dvh flex-col gap-6 px-4 py-6 text-on-panel">
         <Link href={NAV[role].home} className="px-2 text-on-panel" aria-label={t("brand.homeLink")}>
           <Logo />
         </Link>
@@ -226,6 +227,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
           <UserBlock />
         </div>
       </aside>
+      </div>
 
       <div className="flex min-w-0 flex-col">
         {/* Top bar */}

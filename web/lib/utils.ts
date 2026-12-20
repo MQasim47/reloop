@@ -65,3 +65,13 @@ export function parseDayKey(key: string): Date {
   const [y, m, d] = key.split("-").map(Number);
   return new Date(y, m - 1, d, 12);
 }
+
+/** True if the ISO time is before now. Kept out of components (render must stay pure). */
+export function isPast(iso: string): boolean {
+  return Date.parse(iso) < Date.now();
+}
+
+export function timeOfDay(d: Date = new Date()): "morning" | "afternoon" | "evening" {
+  const h = d.getHours();
+  return h < 12 ? "morning" : h < 17 ? "afternoon" : "evening";
+}
