@@ -6,7 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { Pickup } from "@/lib/domain/types";
 import { useRepo } from "@/lib/data/queries";
-import { RepoError } from "@/lib/data/repository";
+import { errorMessage } from "@/lib/i18n/errors";
 import { useT } from "@/lib/i18n/provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -47,7 +47,7 @@ export function CollectPointsButton({
             setCelebrate(p);
             toast.success(t("toast.pointsCollected", { points: fmt.number(p) }));
           } catch (e) {
-            toast.error(t("toast.error", { message: e instanceof RepoError ? e.code : String(e) }));
+            toast.error(errorMessage(t, e));
           } finally {
             setBusy(false);
           }

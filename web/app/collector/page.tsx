@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { distanceKm } from "@/lib/data/areas";
 import { useData, useMe, useRepo } from "@/lib/data/queries";
 import { collectorState } from "@/lib/data/selectors";
-import { pickupTotals } from "@/lib/domain/pickup";
+import { canAcceptMore, pickupTotals } from "@/lib/domain/pickup";
 import { eventAt } from "@/lib/domain/status";
 import { errorMessage } from "@/lib/i18n/errors";
 import { useT } from "@/lib/i18n/provider";
@@ -19,7 +19,6 @@ import { Switch } from "@/components/ui/controls";
 import { EmptyState, PageSkeleton } from "@/components/ui/states";
 import { RequestCard, VerifiedOnly } from "@/components/collector/common";
 
-const MAX_ACTIVE = 3;
 
 function Requests() {
   const me = useMe();
@@ -48,7 +47,7 @@ function Requests() {
   if (!data || !data.profile) return <PageSkeleton />;
   const online = data.profile.online;
   const name = (id: string) => data.users.find((u) => u.id === id)?.name ?? "";
-  const full = data.active.length >= MAX_ACTIVE;
+  const full = !canAcceptMore(data.active.length);
 
   return (
     <div className="flex flex-col gap-6">

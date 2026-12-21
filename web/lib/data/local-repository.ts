@@ -1,7 +1,7 @@
 "use client";
 
 import { checkMismatch, groupBatchable, isFullyBatched, isFullyDelivered, makeBatchCode, normaliseBatchCode } from "@/lib/domain/batch";
-import { applyWeighing, pickupTotals, validateBookingItems, validateWeight } from "@/lib/domain/pickup";
+import { applyWeighing, pickupTotals, validateBookingItems, validateWeight, canAcceptMore } from "@/lib/domain/pickup";
 import { canRedeem, makeVoucherCode, pointsForItems } from "@/lib/domain/points";
 import { validateRate, WELCOME_BONUS_POINTS } from "@/lib/domain/rates";
 import { transition } from "@/lib/domain/status";
@@ -146,6 +146,8 @@ export function createLocalRepository(): Repository {
           if (!c || c.verification !== "verified") throw new RepoError("not_verified");
           const p = findPickup(db, pickupId);
           if (p.status !== "REQUESTED") throw new RepoError("already_taken");
+          const active = db.pickups.filter((x) => x.collectorId === collectorId && x.status === "ACCEPTED").length;
+          if (!canAcceptMore(active)) throw new RepoError("active_limit");
           const next = { ...transition(p, "ACCEPTED", { id: collectorId, role: "collector" }, now()), collectorId };
           replacePickup(db, next);
           notify(db, p.householdId, "pickup_accepted", { collector: userName(db, collectorId), code: p.code }, `/household/pickups/${p.id}`);

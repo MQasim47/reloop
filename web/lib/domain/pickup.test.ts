@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyWeighing, itemAmountPkr, pickupTotals, roundKg, validateBookingItems, validateWeight } from "./pickup";
+import { applyWeighing, canAcceptMore, itemAmountPkr, MAX_ACTIVE_PICKUPS, pickupTotals, roundKg, validateBookingItems, validateWeight } from "./pickup";
 import { validateRate } from "./rates";
 
 describe("pickup totals", () => {
@@ -65,5 +65,14 @@ describe("rate validation", () => {
     expect(validateRate({ householdRatePkr: 0, partnerRatePkr: 95, pointsPerKg: 10 })).toBe("household_rate_positive");
     expect(validateRate({ householdRatePkr: 100, partnerRatePkr: 95, pointsPerKg: 10 })).toBe("partner_below_household");
     expect(validateRate({ householdRatePkr: 70, partnerRatePkr: 95, pointsPerKg: 1.5 })).toBe("points_whole");
+  });
+});
+
+describe("canAcceptMore", () => {
+  it("allows up to three accepted pickups", () => {
+    expect(MAX_ACTIVE_PICKUPS).toBe(3);
+    expect(canAcceptMore(0)).toBe(true);
+    expect(canAcceptMore(2)).toBe(true);
+    expect(canAcceptMore(3)).toBe(false);
   });
 });

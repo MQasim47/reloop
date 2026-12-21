@@ -10,6 +10,7 @@ import { collectorProfile, pointsState, recyclersForPickup, userById } from "@/l
 import { pickupTotals } from "@/lib/domain/pickup";
 import { pointsBreakdown } from "@/lib/domain/points";
 import { DISPUTE_REASONS, type DisputeReason } from "@/lib/domain/types";
+import { errorMessage } from "@/lib/i18n/errors";
 import { useT } from "@/lib/i18n/provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, SectionTitle } from "@/components/ui/card";
@@ -75,7 +76,7 @@ export default function HouseholdPickupPage() {
       toast.success(msg);
       setDialog(null);
     } catch (e) {
-      toast.error(t("toast.error", { message: String(e) }));
+      toast.error(errorMessage(t, e));
     } finally {
       setBusy(false);
     }

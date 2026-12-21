@@ -63,3 +63,35 @@ Decisions made while building the web product without a live product owner. Each
     could not be told apart under deuteranopia. The new set keeps the hue families where it can
     (plastic blue, paper ochre, glass green, e-waste plum) and moves metal to violet, because a grey
     "graphite" cannot carry identity in a stacked chart. Both themes pass the validator; see DESIGN.md.
+
+## Collector, recycler and admin
+23. **A collector can hold up to three accepted pickups at once.** More would let one collector sit on
+    requests that others nearby could serve. Releasing a pickup cancels it and tells the household,
+    who can book again. A released pickup does not go back into the pool, so the household always
+    knows where they stand.
+24. **The collector enters weights on a big number pad**, one decimal place, 0.1–500 kg per
+    material. The rate is prefilled from the admin's household rate and can be changed on site,
+    because prices are negotiated at the door. A material found on site can be added; one that
+    wasn't there can be removed. Totals come from the domain `pickupTotals`, never from the UI.
+25. **Recyclers receive a batch by its six-character code or by scanning its QR.** Scanning uses the
+    browser's Barcode Detection API where it exists (Chrome on Android). Elsewhere, or if camera
+    access is refused, the page says so and the code box still works. Received weight is capped
+    at 5,000 kg as a typo guard.
+26. **The batch QR is drawn as SVG from the `qrcode` library's module matrix**, not as an image, so
+    it stays crisp. It encodes `RELOOP:BATCH:<code>`; scanners also accept a bare code.
+27. **Admins resolve a dispute in one of three ways:** keep the collector's weights, correct the
+    weights (cash is recalculated), or cancel the pickup. A note is always required, because it
+    is the audit trail. Resolving a mismatch flag also needs a note, and it releases any held points.
+28. **The admin console is desktop-first.** It has no bottom navigation on phones; the top-bar menu
+    opens the full list. Every list exports to CSV (pickups, users, batches, received batches).
+29. **Every repository error shows as a translated sentence** (`lib/i18n/errors.ts`), never as a
+    raw error code.
+30. **Every chart has a "Show as table" view** and a legend, so material identity never depends on
+    colour alone.
+
+## Verification
+31. **The end-to-end test plays all roles in one browser context, one tab per role.** Demo data
+    lives in localStorage, which tabs share; the sign-in lives in sessionStorage, which they do not.
+    That mirrors how the demo is presented. It needs a Chromium: either Playwright's own, or any
+    installed one passed as `CHROME_PATH`.
+

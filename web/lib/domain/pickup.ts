@@ -96,3 +96,11 @@ export function estimateDelta(totals: PickupTotals): number {
   if (totals.estimatedKg === 0) return 0;
   return (totals.actualKg - totals.estimatedKg) / totals.estimatedKg;
 }
+
+/** A collector may hold this many accepted (not yet weighed) pickups at once. */
+export const MAX_ACTIVE_PICKUPS = 3;
+
+/** True when a collector holding `activeCount` accepted pickups may accept another. */
+export function canAcceptMore(activeCount: number): boolean {
+  return activeCount < MAX_ACTIVE_PICKUPS;
+}

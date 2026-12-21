@@ -71,6 +71,15 @@ describe("LocalRepository: the full loop", () => {
     await expect(repo.pickups.accept(p.id, "u-c-imdad")).rejects.toThrow("not_verified");
     await repo.pickups.accept(p.id, C);
     await expect(repo.pickups.accept(p.id, "u-c-shabbir")).rejects.toThrow("already_taken");
+  });
+
+  it("stops a collector from holding more than three accepted pickups", async () => {
+    const home = getDb().users.find((u) => u.id === H)!.addresses[0];
+    const book = () =>
+      repo.pickups.book({ householdId: H, address: home, slot: { date: "2026-12-22", window: "morning" }, items: [{ category: "glass", estimatedKg: 2 }] });
+    const already = getDb().pickups.filter((x) => x.collectorId === C && x.status === "ACCEPTED").length;
+    for (let i = already; i < 3; i++) await repo.pickups.accept((await book()).id, C);
+    await expect(repo.pickups.accept((await book()).id, C)).rejects.toThrow("active_limit");
     await expect(repo.batches.create(C, "glass", "r-indus")).rejects.toThrow("recycler_invalid");
   }, 20_000);
 

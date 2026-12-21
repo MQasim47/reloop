@@ -296,6 +296,7 @@ export const en = {
     out_of_stock: "Out of stock",
     inactive: "Not available",
     already_taken: "Another collector accepted this pickup first.",
+    active_limit: "You already have 3 pickups to collect. Finish one first.",
     dispute_closed: "This dispute is already closed.",
     forbidden: "You can't do that from this account.",
     not_flagged: "This batch has no open flag.",

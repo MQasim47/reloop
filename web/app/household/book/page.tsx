@@ -15,6 +15,7 @@ import { pointsForItems } from "@/lib/domain/points";
 import { rateFor, WEIGHT_LIMITS } from "@/lib/domain/rates";
 import type { Address, CategoryId, Pickup, TimeWindow } from "@/lib/domain/types";
 import { CATEGORY_IDS } from "@/lib/domain/types";
+import { errorMessage } from "@/lib/i18n/errors";
 import { useT } from "@/lib/i18n/provider";
 import { cn, dayKey, fileToThumbnail, parseDayKey } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -197,7 +198,7 @@ export default function BookPickupPage() {
       toast.success(t("toast.booked", { code: p.code }));
       setBooked(p);
     } catch (e) {
-      toast.error(t("toast.error", { message: String(e) }));
+      toast.error(errorMessage(t, e));
     } finally {
       setSubmitting(false);
     }
