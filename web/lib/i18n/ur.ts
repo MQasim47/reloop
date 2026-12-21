@@ -880,7 +880,7 @@ export const ur: Dict = {
     receiveTitle: "بیچ وصول کریں",
     receiveBody: "کلیکٹر کے فون پر QR کوڈ اسکین کریں یا چھ حرفی کوڈ ٹائپ کریں۔",
     codeLabel: "بیچ کوڈ",
-    codePlaceholder: "K7Q4MD",
+    codePlaceholder: "مثلاً K7Q4MD",
     find: "بیچ تلاش کریں",
     scan: "QR کوڈ اسکین کریں",
     stopScan: "اسکیننگ بند کریں",

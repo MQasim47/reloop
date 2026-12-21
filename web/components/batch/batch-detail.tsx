@@ -145,7 +145,7 @@ export function BatchDetail({ batchId, scope, backHref }: { batchId: string; sco
                   {batch.code}
                 </div>
                 <div className="mt-3 text-sm text-on-panel-muted">
-                  <span className="num" dir="ltr">{fmt.kg(batch.totalKg)}</span> · {recycler?.name}
+                  <span className="num" dir="ltr" data-testid="batch-total" data-kg={batch.totalKg}>{fmt.kg(batch.totalKg)}</span> · {recycler?.name}
                 </div>
               </CardBody>
             </Card>

@@ -883,7 +883,7 @@ export const en = {
     receiveTitle: "Receive a batch",
     receiveBody: "Scan the QR code on the collector's phone or type the six-character code.",
     codeLabel: "Batch code",
-    codePlaceholder: "K7Q4MD",
+    codePlaceholder: "e.g. K7Q4MD",
     find: "Find batch",
     scan: "Scan QR code",
     stopScan: "Stop scanning",

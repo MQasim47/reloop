@@ -121,12 +121,14 @@ function Receive() {
   );
 
   // Arriving from "Receive" on an incoming batch: look it up straight away.
+  // Only the code from the URL is looked up automatically, never one being typed.
+  const [initialCode] = useState(code);
   const auto = useRef(false);
   useEffect(() => {
-    if (auto.current || code.length !== 6) return;
+    if (auto.current || initialCode.length !== 6) return;
     auto.current = true;
-    void find(code);
-  }, [code, find]);
+    void find(initialCode);
+  }, [initialCode, find]);
 
   const onScan = useCallback(
     (c: string) => {
@@ -221,7 +223,7 @@ function Receive() {
                 autoCapitalize="characters"
                 spellCheck={false}
                 dir="ltr"
-                className="num h-16 text-center text-[32px] tracking-[0.3em] uppercase"
+                className="num h-16 text-center text-[32px] tracking-[0.3em] uppercase placeholder:text-base placeholder:tracking-normal placeholder:normal-case"
                 aria-invalid={error ? true : undefined}
               />
               <Button type="submit" size="lg" loading={busy} disabled={code.length !== 6} data-testid="find-batch">
