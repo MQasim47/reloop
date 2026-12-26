@@ -41,6 +41,8 @@ test("household → collector → recycler closes the loop", async ({ context })
   const card = collector.locator(`[data-testid=request-card][data-code="${code}"]`);
   await expect(card).toBeVisible();
   await card.getByTestId("accept-request").click();
+  // The repository simulates network latency; navigating before it resolves drops the write.
+  await expect(card).toBeHidden();
   await collector.goto("/collector/active");
   const weigh = collector.locator(`[data-testid=weigh-card][data-code="${code}"]`);
   await weigh.getByTestId("weigh-plastic").click();
