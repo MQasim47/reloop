@@ -1,3 +1,35 @@
+# OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Dependencies and build output (any depth)
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+mobile/test/screenshots/
+mobile/test/failures/
+
+# Deploy / secrets
+.vercel/
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# Media that is generated, not source
+*.mp4
+*.webm
+*.mov
+*.trace.zip
+trace.zip

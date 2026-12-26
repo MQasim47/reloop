@@ -45,3 +45,9 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /scripts-*.mjs
+
+# logs and media
+*.log
+*.mp4
+*.webm
+*.mov
