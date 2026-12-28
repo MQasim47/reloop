@@ -108,6 +108,21 @@ export default function AdminPickupDetail() {
                 )}
                 {pickup.notes && <KeyValue label={t("common.note")}>{pickup.notes}</KeyValue>}
               </div>
+              {(pickup.photo || pickup.scalePhoto) && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {pickup.photo && (
+                    // eslint-disable-next-line @next/next/no-img-element -- local data URL or short-lived signed URL
+                    <img src={pickup.photo} alt={t("pickup.photoAlt")} className="max-h-40 rounded-md object-cover" />
+                  )}
+                  {pickup.scalePhoto && (
+                    <figure>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- local data URL or short-lived signed URL */}
+                      <img src={pickup.scalePhoto} alt={t("live.scalePhotoAlt")} className="max-h-40 rounded-md object-cover" />
+                      <figcaption className="mt-1 text-xs text-muted">{t("live.scalePhoto")}</figcaption>
+                    </figure>
+                  )}
+                </div>
+              )}
             </CardBody>
           </Card>
           <Card>

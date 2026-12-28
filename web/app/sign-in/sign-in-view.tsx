@@ -23,6 +23,7 @@ import { LoopTracker } from "@/components/ui/loop-tracker";
 import { LanguageToggle, ThemeToggle } from "@/components/shell/preferences";
 import { NAV } from "@/components/shell/nav-config";
 import { ROLE_ICON } from "@/components/demo/demo-switcher";
+import { LiveSignIn } from "./live-sign-in";
 
 const DEMO_LABEL: Record<Role, "auth.demoHousehold" | "auth.demoCollector" | "auth.demoRecycler" | "auth.demoAdmin"> = {
   household: "auth.demoHousehold",
@@ -41,7 +42,7 @@ export function SignInView({ next }: { next?: string }) {
   const { t } = useT();
   const repo = useRepo();
   const { signIn, ready } = useSession();
-  const { demo: DEMO_MODE } = useDataMode();
+  const { demo: DEMO_MODE, live: LIVE_MODE } = useDataMode();
   const router = useRouter();
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [phone, setPhone] = useState("");
@@ -108,6 +109,9 @@ export function SignInView({ next }: { next?: string }) {
           <h1 className="font-display text-[34px] leading-tight font-medium tracking-tight">{t("auth.title", { name: PRODUCT.name })}</h1>
           <p className="mt-2 text-muted">{t("auth.subtitle")}</p>
 
+          {LIVE_MODE ? (
+            <LiveSignIn next={next} />
+          ) : (
           <div className="mt-8">
             <AnimatePresence mode="wait" initial={false}>
               {step === "phone" ? (
@@ -182,6 +186,7 @@ export function SignInView({ next }: { next?: string }) {
               )}
             </AnimatePresence>
           </div>
+          )}
 
           {DEMO_MODE && (
             <section className="mt-10" aria-labelledby="demo-title">

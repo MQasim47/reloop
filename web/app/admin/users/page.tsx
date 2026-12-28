@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/field";
 import { EmptyState, PageSkeleton } from "@/components/ui/states";
 import { Badge, VerificationChip } from "@/components/ui/status-chip";
 import { exportUsers } from "@/components/admin/exports";
+import { CreateAccountButton } from "@/components/admin/create-account";
 
 const PAGE = 30;
 
@@ -72,16 +73,19 @@ export default function AdminUsers() {
         title={t("admin.usersTitle")}
         description={t("admin.usersBody")}
         actions={
-          <Button
-            variant="outline"
-            onClick={() => {
-              exportUsers(db);
-              toast.success(t("toast.exported"));
-            }}
-          >
-            <Download className="size-4" aria-hidden />
-            {t("common.exportCsv")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                exportUsers(db);
+                toast.success(t("toast.exported"));
+              }}
+            >
+              <Download className="size-4" aria-hidden />
+              {t("common.exportCsv")}
+            </Button>
+            <CreateAccountButton />
+          </div>
         }
       />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Clock, Navigation, Phone, Plus, Scale, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Camera, Clock, Navigation, Phone, Plus, Scale, X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AREAS, type AreaName } from "@/lib/data/areas";
 import { useData, useMe, useRepo } from "@/lib/data/queries";
@@ -13,7 +13,7 @@ import { rateFor } from "@/lib/domain/rates";
 import { CATEGORY_IDS, type CategoryId, type CategoryRate, type Pickup, type User } from "@/lib/domain/types";
 import { errorMessage } from "@/lib/i18n/errors";
 import { useT } from "@/lib/i18n/provider";
-import { cn } from "@/lib/utils";
+import { cn, fileToThumbnail } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, PageHeader, SectionTitle } from "@/components/ui/card";
 import { CategoryIcon } from "@/components/ui/category";
@@ -48,6 +48,8 @@ function WeighCard({ pickup, household, rates }: { pickup: Pickup; household?: U
   const [saving, setSaving] = useState(false);
   const [releasing, setReleasing] = useState(false);
   const [releaseOpen, setReleaseOpen] = useState(false);
+  const [scalePhoto, setScalePhoto] = useState<string | undefined>();
+  const scaleRef = useRef<HTMLInputElement>(null);
 
   const missing = CATEGORY_IDS.filter((c) => !rows.some((r) => r.category === c));
   const totals = useMemo(() => {
@@ -206,6 +208,37 @@ function WeighCard({ pickup, household, rates }: { pickup: Pickup; household?: U
           </div>
         </div>
 
+        {/* Optional photo of the scale reading: evidence if the weight is questioned later. */}
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <input
+            ref={scaleRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="sr-only"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              if (f.size > 8 * 1024 * 1024) return void toast.error(t("errors.photoTooBig"));
+              setScalePhoto(await fileToThumbnail(f, 1024));
+            }}
+          />
+          {scalePhoto ? (
+            <div className="relative w-fit">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local data URL */}
+              <img src={scalePhoto} alt={t("live.scalePhotoAlt")} className="h-20 rounded-md object-cover" />
+              <button type="button" onClick={() => setScalePhoto(undefined)} className="absolute -end-2 -top-2 grid size-7 place-items-center rounded-full bg-ink text-bone" aria-label={t("common.remove")}>
+                <X className="size-4" />
+              </button>
+            </div>
+          ) : (
+            <Button type="button" variant="outline" size="sm" onClick={() => scaleRef.current?.click()}>
+              <Camera /> {t("live.addScalePhoto")}
+            </Button>
+          )}
+          <p className="text-xs text-muted">{t("live.scalePhotoHint")}</p>
+        </div>
+
         <Button
           size="xl"
           className="mt-4 w-full"
@@ -219,6 +252,7 @@ function WeighCard({ pickup, household, rates }: { pickup: Pickup; household?: U
                 pickup.id,
                 me.id,
                 rows.map((r) => ({ category: r.category, actualKg: r.kg, ratePkr: Number(r.rate) })),
+                scalePhoto,
               );
               toast.success(t("toast.weighed"));
             } catch (e) {

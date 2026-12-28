@@ -263,8 +263,15 @@ export default function HouseholdPickupPage() {
                 {pickup.notes && <KeyValue label={t("pickup.notes")}>“{pickup.notes}”</KeyValue>}
               </dl>
               {pickup.photo && (
-                // eslint-disable-next-line @next/next/no-img-element -- local data URL
+                // eslint-disable-next-line @next/next/no-img-element -- local data URL or short-lived signed URL
                 <img src={pickup.photo} alt={t("pickup.photoAlt")} className="mt-4 max-h-56 rounded-md object-cover" />
+              )}
+              {pickup.scalePhoto && (
+                <figure className="mt-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local data URL or short-lived signed URL */}
+                  <img src={pickup.scalePhoto} alt={t("live.scalePhotoAlt")} className="max-h-56 rounded-md object-cover" />
+                  <figcaption className="mt-1 text-xs text-muted">{t("live.scalePhoto")}</figcaption>
+                </figure>
               )}
             </CardBody>
           </Card>

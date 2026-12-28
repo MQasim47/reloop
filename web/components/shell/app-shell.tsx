@@ -6,14 +6,15 @@ import { Bell, ExternalLink, LogOut, Menu } from "lucide-react";
 import { Dialog as D } from "radix-ui";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Role } from "@/lib/domain/types";
-import { useSession } from "@/lib/data/queries";
+import { useLiveStatus, useSession } from "@/lib/data/queries";
+import { refreshSnapshot } from "@/lib/data/supabase/live-repository";
 import { useT } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/data-display";
 import { Dialog, DialogContent, SheetContent } from "@/components/ui/dialog";
-import { EmptyState, PageSkeleton } from "@/components/ui/states";
+import { EmptyState, ErrorState, PageSkeleton } from "@/components/ui/states";
 import { DemoSwitcher } from "@/components/demo/demo-switcher";
 import { NAV, type NavItem } from "./nav-config";
 import { NotificationList, useNavBadges } from "./notifications";
@@ -171,14 +172,18 @@ function BottomNav({ role, badges }: { role: Role; badges: Record<string, number
 /** Guards a role area: waits for the store, redirects to sign-in, or explains a wrong role. */
 function RoleGate({ role, children }: { role: Role; children: ReactNode }) {
   const { ready, user } = useSession();
+  const status = useLiveStatus();
   const router = useRouter();
   const pathname = usePathname();
   const { t } = useT();
 
   useEffect(() => {
-    if (ready && !user) router.replace(`/sign-in?next=${encodeURIComponent(pathname)}`);
-  }, [ready, user, router, pathname]);
+    // Live mode: an account without a profile, or a partner account, belongs on the sign-in page.
+    if (status === "needs_profile" || status === "partner") router.replace("/sign-in");
+    else if (ready && !user) router.replace(`/sign-in?next=${encodeURIComponent(pathname)}`);
+  }, [ready, user, status, router, pathname]);
 
+  if (status === "error") return <ErrorState onRetry={() => void refreshSnapshot()} />;
   if (!ready || !user) return <PageSkeleton />;
   if (user.role !== role) {
     return (

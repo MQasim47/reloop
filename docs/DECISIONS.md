@@ -140,3 +140,30 @@ Decisions made while building the web product without a live product owner. Each
     and the Supabase pieces they use stubbed the way Supabase defines them (`auth.uid()` reads the
     JWT subject). This tests the schema, RLS policies, the commit function and the server runner
     without Docker or a cloud project.
+41. **The browser's live read model is an RLS snapshot.** After sign-in, a server action reads every
+    table *with the user's own session* (so RLS decides), maps the rows to the same `Db` shape and
+    hands it to an in-memory store (never localStorage). `useData(select)` works unchanged. After every
+    command, and on every realtime event, the snapshot is re-read. This is simple and correct at pilot
+    scale; per-screen queries are the next step if snapshots grow.
+42. **Realtime: change feeds on pickups, batches and notifications** trigger a debounced snapshot
+    refresh. Supabase Realtime applies the same RLS policies, so a household is only told about its
+    own pickups: when a collector accepts or a recycler receives, the household's page updates
+    without a reload.
+43. **Live sign-in is email-first:** a 6-digit email code (Supabase Auth OTP) or an email and
+    password. A new account then completes a profile: name, phone (stored, not verified yet) and
+    role. Only households and collectors can sign themselves up; collectors start pending
+    verification and cannot see or accept requests until an admin approves them. Recyclers, partner
+    businesses and admins are created by an admin ("Add account"), and a recycler an admin creates is
+    verified at creation. The role is written to the account's `app_metadata`, which only the server
+    can set. The proxy reads it from the verified token to route people; server actions read the role
+    from the database, the source of truth.
+44. **Route protection in `proxy.ts`** (Next 16's middleware): it refreshes the session cookie and
+    sends visitors to sign-in, unfinished accounts to the profile step and each role to its own app.
+    Demo mode skips it and keeps its client-side guard.
+45. **Suspending a user also bans them in Supabase Auth**, so they cannot refresh a session or sign
+    in again. Lifting the suspension removes the ban.
+46. **Photos go straight from the browser to a private bucket** through one-time signed upload URLs
+    issued by the server, always inside the uploader's own folder. Commands accept only paths in the
+    caller's folder. Reads use signed URLs that expire after an hour, created when the snapshot is
+    built and only for pickups the user may see. The bucket has no storage policies, so nothing is
+    reachable without a URL the server signed.
