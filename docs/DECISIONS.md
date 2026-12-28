@@ -112,3 +112,31 @@ Decisions made while building the web product without a live product owner. Each
     keeps showing every request so the scripted demo is unchanged.
 35. **Collectors can attach a photo of the scale reading** when they record weights (optional). It
     sits next to the household's photo as evidence for disputes.
+36. **Schema in `web/supabase/migrations`, one table per model**, with enums, foreign keys,
+    indexes and `created_at`/`updated_at`. A pickup copies its address (so editing an address never
+    rewrites history), keeps its items in `pickup_items` and its status history in `pickup_events`.
+    Batches link to pickups through `batch_pickups`. Pickups and disputes reference each other, so
+    that foreign key is checked at commit. Constraints back up the domain rules: one `earn`
+    transaction per pickup, coupon stock never below zero, partner rate at least the household rate.
+37. **Browsers can only read, and RLS decides what.** No insert/update/delete policy exists and
+    write privileges are revoked, so the publishable key cannot change anything. Households see
+    their own data; collectors see open requests in the areas they serve (only once verified) and
+    their own pickups; recyclers see batches sent to them; admins see everything. Helper functions
+    are `SECURITY DEFINER` so policies can consult other tables without recursion.
+38. **Server writes: load → command → diff → one transaction.** A server action authorises the
+    call (`lib/server/policy.ts`: role, zod-validated input, "acting as" must be the signed-in user,
+    ownership of addresses and photos), loads fresh rows with the secret key, runs the shared
+    command, diffs before/after into row changes, and calls `public.reloop_apply`, which commits
+    every change plus an `audit_log` row atomically. Pilot scale: the server loads whole tables
+    except per-user ones (points, redemptions, notifications). Loading per command is the next
+    step when tables grow.
+39. **Optimistic concurrency instead of locks.** Versioned rows carry the version they were read
+    at; if another commit changed them, the transaction fails and the command re-runs on fresh
+    data (up to three times). Rows a command reads but doesn't write are version-checked
+    too (`touch`): the collector row for the three-active-pickups limit and batching, the profile
+    for a points balance. Two collectors racing for one request: exactly one wins, the other gets
+    "already taken" (tested).
+40. **Database tests run on real Postgres in-process (PGlite)** with the actual migration files
+    and the Supabase pieces they use stubbed the way Supabase defines them (`auth.uid()` reads the
+    JWT subject). This tests the schema, RLS policies, the commit function and the server runner
+    without Docker or a cloud project.

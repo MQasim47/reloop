@@ -309,6 +309,7 @@ export const en = {
     recycler_invalid: "That recycler can't take this material.",
     user_not_found: "We couldn't find that account.",
     illegal_transition: "This pickup has already moved on. Refresh and try again.",
+    invalid_input: "Some of that information is not valid. Check it and try again.",
     live_only: "This works only with a live account.",
     already_registered: "This account already has a profile.",
     conflict: "Someone else changed this at the same moment. Please try again.",
