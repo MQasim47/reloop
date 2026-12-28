@@ -6,6 +6,13 @@
 export const ROLES = ["household", "collector", "recycler", "admin"] as const;
 export type Role = (typeof ROLES)[number];
 
+/**
+ * Every account role the database knows. `partner` (a business that offers coupons)
+ * has an account but no app yet, so it is not part of `Role`.
+ */
+export const ACCOUNT_ROLES = [...ROLES, "partner"] as const;
+export type AccountRole = (typeof ACCOUNT_ROLES)[number];
+
 export const CATEGORY_IDS = ["plastic", "paper", "metal", "glass", "ewaste"] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
@@ -97,8 +104,13 @@ export interface Pickup {
   slot: { date: string; window: TimeWindow };
   items: PickupItem[];
   notes?: string;
-  /** Small data-URL thumbnail of the household's photo. */
+  /**
+   * The household's photo of the materials. Demo mode: a small data-URL thumbnail.
+   * Live mode: a storage path on the server, a short-lived signed URL in the browser.
+   */
   photo?: string;
+  /** The collector's photo of the scale reading, stored the same way as `photo`. */
+  scalePhoto?: string;
   status: PickupStatus;
   events: PickupEvent[];
   createdAt: string;

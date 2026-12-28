@@ -104,3 +104,21 @@ export const MAX_ACTIVE_PICKUPS = 3;
 export function canAcceptMore(activeCount: number): boolean {
   return activeCount < MAX_ACTIVE_PICKUPS;
 }
+
+/**
+ * True when a collector may see and accept a request: verified, and the pickup's
+ * area is one of the areas they serve. Mirrored by the database's row-level security.
+ */
+export function servesRequest(
+  collector: { verification: string; areas: readonly string[] } | undefined,
+  pickup: { status: string; address: { area: string }; declinedBy: readonly string[] },
+  collectorId: string,
+): boolean {
+  return (
+    !!collector &&
+    collector.verification === "verified" &&
+    pickup.status === "REQUESTED" &&
+    collector.areas.includes(pickup.address.area) &&
+    !pickup.declinedBy.includes(collectorId)
+  );
+}

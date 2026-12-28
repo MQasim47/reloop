@@ -21,8 +21,11 @@ export const PRODUCT = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://reloop.vercel.app",
 } as const;
 
-/** When true: demo accounts on sign-in, the floating role switcher and "Reset demo data". */
-export const DEMO_MODE = true;
+/*
+ * Demo accounts on sign-in, the floating role switcher and "Reset demo data" appear only
+ * in demo data mode. The mode comes from NEXT_PUBLIC_DATA_MODE; see `lib/mode.ts` and
+ * `useDataMode()` in `lib/data/queries.ts`.
+ */
 
 /** One-time code accepted by the demo phone sign-in. */
 export const DEMO_OTP = "1234";

@@ -5,9 +5,8 @@ import { Factory, House, RotateCcw, ShieldCheck, Truck, ChevronUp, type LucideIc
 import { Popover } from "radix-ui";
 import { useState } from "react";
 import { toast } from "sonner";
-import { DEMO_MODE } from "@/lib/config";
 import { DEMO_USERS } from "@/lib/data/db";
-import { useRepo, useSession } from "@/lib/data/queries";
+import { useDataMode, useRepo, useSession } from "@/lib/data/queries";
 import type { Role } from "@/lib/domain/types";
 import { useT } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
@@ -44,6 +43,7 @@ export function DemoSwitcher() {
   const [open, setOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const { demo: DEMO_MODE } = useDataMode();
 
   if (!DEMO_MODE) return null;
   const Current = role ? ROLE_ICON[role] : House;

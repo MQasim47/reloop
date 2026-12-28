@@ -42,6 +42,16 @@ export interface WeighInput {
   ratePkr: number;
 }
 
+/** Accounts only an admin can create; households and collectors sign themselves up. */
+export interface CreateAccountInput {
+  email: string;
+  name: string;
+  phone: string;
+  role: "recycler" | "partner" | "admin";
+  area: string;
+  recycler?: { name: string; materials: CategoryId[]; address: string };
+}
+
 export interface ReceiveResult {
   batch: Batch;
   variance: number;
@@ -69,7 +79,8 @@ export interface PickupRepository {
   cancel(pickupId: string, actor: Actor, reason?: string): Promise<Pickup>;
   accept(pickupId: string, collectorId: string): Promise<Pickup>;
   decline(pickupId: string, collectorId: string): Promise<void>;
-  recordWeights(pickupId: string, collectorId: string, weights: WeighInput[]): Promise<Pickup>;
+  /** `scalePhoto`: optional photo of the scale reading (data URL; uploaded to private storage in live mode). */
+  recordWeights(pickupId: string, collectorId: string, weights: WeighInput[], scalePhoto?: string): Promise<Pickup>;
   confirm(pickupId: string, householdId: string): Promise<Pickup>;
   dispute(pickupId: string, householdId: string, reason: DisputeReason, details: string): Promise<Dispute>;
   collectPoints(pickupId: string, householdId: string): Promise<number>;
@@ -98,6 +109,8 @@ export interface AdminRepository {
   setCouponActive(couponId: string, active: boolean): Promise<void>;
   addBusiness(business: Omit<Business, "id" | "joinedAt">): Promise<Business>;
   markInquiryHandled(inquiryId: string, handled: boolean): Promise<void>;
+  /** Live mode only: creates a recycler, partner or admin account that signs in by email. */
+  createAccount(input: CreateAccountInput): Promise<void>;
 }
 
 export interface AccountRepository {

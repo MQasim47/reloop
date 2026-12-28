@@ -95,3 +95,20 @@ Decisions made while building the web product without a live product owner. Each
     That mirrors how the demo is presented. It needs a Chromium: either Playwright's own, or any
     installed one passed as `CHROME_PATH`.
 
+
+## Live backend (Supabase)
+32. **Two data modes, chosen by `NEXT_PUBLIC_DATA_MODE`.** `demo` (default) keeps the localStorage
+    repository exactly as before, for the recorded demo and for evaluators. `live` uses Supabase.
+    The mode is resolved on the server (`lib/mode.ts`) so it can check that the secret key exists
+    without sending it to the browser. Asking for `live` with any variable missing falls back to
+    demo and shows a small banner, so a half-configured deployment still works.
+33. **One set of business rules for both modes.** Every state change is a pure function over a
+    `Db` draft in `lib/data/commands.ts`, moved verbatim out of `LocalRepository`. Demo mode applies
+    commands to localStorage; live mode applies the *same* commands on the server and commits the
+    difference to Postgres. Behaviour cannot drift between modes, and the existing repository tests
+    keep covering the rules.
+34. **A collector only sees and accepts requests in the areas they serve** (`servesRequest` in
+    `lib/domain/pickup.ts`). Live mode enforces it on the server and in row-level security. Demo mode
+    keeps showing every request so the scripted demo is unchanged.
+35. **Collectors can attach a photo of the scale reading** when they record weights (optional). It
+    sits next to the household's photo as evidence for disputes.

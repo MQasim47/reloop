@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyWeighing, canAcceptMore, itemAmountPkr, MAX_ACTIVE_PICKUPS, pickupTotals, roundKg, validateBookingItems, validateWeight } from "./pickup";
+import { applyWeighing, canAcceptMore, itemAmountPkr, MAX_ACTIVE_PICKUPS, pickupTotals, roundKg, servesRequest, validateBookingItems, validateWeight } from "./pickup";
 import { validateRate } from "./rates";
 
 describe("pickup totals", () => {
@@ -74,5 +74,22 @@ describe("canAcceptMore", () => {
     expect(canAcceptMore(0)).toBe(true);
     expect(canAcceptMore(2)).toBe(true);
     expect(canAcceptMore(3)).toBe(false);
+  });
+});
+
+describe("service areas", () => {
+  const collector = { verification: "verified", areas: ["Housing Society", "Muslim Colony"] };
+  const request = { status: "REQUESTED", address: { area: "Housing Society" }, declinedBy: [] as string[] };
+
+  it("lets a verified collector see requests in an area they serve", () => {
+    expect(servesRequest(collector, request, "c1")).toBe(true);
+  });
+
+  it("hides requests outside their areas, declined ones, taken ones and from unverified collectors", () => {
+    expect(servesRequest(collector, { ...request, address: { area: "Station Road" } }, "c1")).toBe(false);
+    expect(servesRequest(collector, { ...request, declinedBy: ["c1"] }, "c1")).toBe(false);
+    expect(servesRequest(collector, { ...request, status: "ACCEPTED" }, "c1")).toBe(false);
+    expect(servesRequest({ ...collector, verification: "pending" }, request, "c1")).toBe(false);
+    expect(servesRequest(undefined, request, "c1")).toBe(false);
   });
 });

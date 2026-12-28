@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { Check, Clock, MapPin, ShieldCheck, XCircle } from "lucide-react";
 import type { ReactNode } from "react";
-import { useData, useMe } from "@/lib/data/queries";
+import { useData, useDataMode, useMe } from "@/lib/data/queries";
 import { collectorProfile } from "@/lib/data/selectors";
-import { DEMO_MODE } from "@/lib/config";
 import { distanceKm } from "@/lib/data/areas";
 import { pickupTotals } from "@/lib/domain/pickup";
 import { rateFor } from "@/lib/domain/rates";
@@ -22,6 +21,7 @@ import { useSlotLabel } from "@/components/pickup/parts";
 export function VerifiedOnly({ children }: { children: ReactNode }) {
   const me = useMe();
   const { t } = useT();
+  const { demo: DEMO_MODE } = useDataMode();
   const profile = useData((db) => collectorProfile(db, me.id));
   if (profile === undefined) return <PageSkeleton />;
   if (!profile || profile.verification === "verified") return <>{children}</>;

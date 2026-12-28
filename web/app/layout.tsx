@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { Providers } from "@/components/providers";
 import { PRODUCT } from "@/lib/config";
 import { dirOf, isLocale, LOCALE_COOKIE } from "@/lib/i18n/core";
+import { resolvePublicConfig } from "@/lib/mode";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -77,7 +78,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
-        <Providers locale={locale}>{children}</Providers>
+        <Providers locale={locale} config={resolvePublicConfig()}>
+          {children}
+        </Providers>
       </body>
     </html>
   );

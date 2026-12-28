@@ -5,6 +5,8 @@ import { Direction } from "radix-ui";
 import { Toaster } from "sonner";
 import type { ReactNode } from "react";
 import { DataProvider } from "@/lib/data/queries";
+import type { PublicConfig } from "@/lib/mode";
+import { ModeBanner } from "@/components/shell/mode-banner";
 import type { Locale } from "@/lib/i18n/core";
 import { I18nProvider, useT } from "@/lib/i18n/provider";
 import { ThemeProvider, useTheme } from "@/lib/theme";
@@ -35,13 +37,16 @@ function Inner({ children }: { children: ReactNode }) {
   );
 }
 
-export function Providers({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function Providers({ locale, config, children }: { locale: Locale; config: PublicConfig; children: ReactNode }) {
   return (
     <ThemeProvider>
       <I18nProvider initialLocale={locale}>
-        <DataProvider>
+        <DataProvider config={config}>
           <MotionConfig reducedMotion="user">
-            <Inner>{children}</Inner>
+            <Inner>
+              {config.fallback && <ModeBanner />}
+              {children}
+            </Inner>
           </MotionConfig>
         </DataProvider>
       </I18nProvider>
