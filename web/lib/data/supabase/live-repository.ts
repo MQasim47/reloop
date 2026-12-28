@@ -57,36 +57,40 @@ export function refreshSnapshot(): Promise<void> {
   return inflight;
 }
 
-let channel: ReturnType<SupabaseClient["channel"]> | null = null;
-let timer: ReturnType<typeof setTimeout> | undefined;
-
 /**
  * Subscribes to changes on pickups, batches and notifications. Supabase Realtime applies the
  * same RLS policies, so a household only hears about its own pickups. Each event schedules
- * one debounced snapshot refresh.
+ * one debounced snapshot refresh. Signed-out visitors don't subscribe.
  */
 export function startRealtime(config: PublicConfig): () => void {
   const supabase = browserSupabase(config);
+  let stopped = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let channel: ReturnType<SupabaseClient["channel"]> | null = null;
   const schedule = () => {
     clearTimeout(timer);
     timer = setTimeout(() => void refreshSnapshot(), 250);
   };
-  channel?.unsubscribe();
-  channel = supabase.channel("reloop-live");
-  for (const table of ["pickups", "batches", "notifications"]) {
-    channel.on("postgres_changes", { event: "*", schema: "public", table }, schedule);
-  }
-  channel.subscribe();
-  // Pass the session token to Realtime so RLS evaluates as this user.
-  void supabase.auth.getSession().then(({ data }) => {
-    if (data.session) supabase.realtime.setAuth(data.session.access_token);
-  });
-  const onFocus = () => schedule();
-  window.addEventListener("focus", onFocus);
+
+  void (async () => {
+    const { data } = await supabase.auth.getSession();
+    if (stopped || !data.session) return;
+    // The token must be set before subscribing, or RLS evaluates as an anonymous visitor.
+    await supabase.realtime.setAuth();
+    if (stopped) return;
+    channel = supabase.channel("reloop-live");
+    for (const table of ["pickups", "batches", "notifications"]) {
+      channel.on("postgres_changes", { event: "*", schema: "public", table }, schedule);
+    }
+    channel.subscribe();
+    window.addEventListener("focus", schedule);
+  })();
+
   return () => {
-    window.removeEventListener("focus", onFocus);
-    void channel?.unsubscribe();
-    channel = null;
+    stopped = true;
+    clearTimeout(timer);
+    window.removeEventListener("focus", schedule);
+    if (channel) void supabase.removeChannel(channel);
   };
 }
 

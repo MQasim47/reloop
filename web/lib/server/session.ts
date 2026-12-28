@@ -23,7 +23,9 @@ export async function currentAuthUser(): Promise<AuthUser | null> {
 export async function currentActor(): Promise<(ActorProfile & { email: string }) | null> {
   const user = await currentAuthUser();
   if (!user) return null;
-  const { data } = await adminClient().from("profiles").select("id, role, status").eq("id", user.id).maybeSingle();
+  const { data, error } = await adminClient().from("profiles").select("id, role, status").eq("id", user.id).maybeSingle();
+  // A database problem must not look like "no profile yet".
+  if (error) throw new Error(`load profile: ${error.message}`);
   if (!data) return null;
   return { id: data.id as string, role: data.role as AccountRole, status: data.status as ActorProfile["status"], email: user.email };
 }
@@ -59,8 +61,11 @@ export async function loadSnapshot(): Promise<Snapshot> {
   const empty = fromRows({});
   const user = await currentAuthUser();
   if (!user) return { status: "signed_out", db: empty };
-  const { data: profile } = await adminClient().from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const { data: profile, error } = await adminClient().from("profiles").select("role, status").eq("id", user.id).maybeSingle();
+  if (error) throw new Error(`load profile: ${error.message}`);
   if (!profile) return { status: "needs_profile", email: user.email, db: empty };
+  // The auth ban stops new sessions; this stops the current token from loading data until it expires.
+  if (profile.status !== "active") return { status: "signed_out", db: empty };
   if (profile.role === "partner") return { status: "partner", db: empty };
 
   const supabase = await sessionClient();

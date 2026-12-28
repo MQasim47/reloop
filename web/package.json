@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed-live.ts",
+    "db:promote": "tsx --env-file-if-exists=.env.local scripts/promote.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.24",

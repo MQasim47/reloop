@@ -16,8 +16,10 @@ Read `docs/DESIGN.md` before touching UI and `docs/DECISIONS.md` before changing
 - Product name, tagline and logo text live only in `web/lib/config.ts`.
 - Business rules live only in `web/lib/domain/` as pure functions with Vitest tests next to them.
   UI never re-implements a rule (status transition, totals, mismatch, points).
-- UI reads and writes data only through the repository in `web/lib/data/`. The Zustand store is an
-  implementation detail of `LocalRepository`; a real API replaces it without touching components.
+- UI reads and writes data only through the repository in `web/lib/data/`. State changes live in
+  `web/lib/data/commands.ts` and run in both data modes (demo: localStorage; live: Supabase).
+- Live mode: a new command also needs an entry in `web/lib/server/policy.ts`; a new field needs a
+  migration and `web/lib/data/supabase/mapping.ts`. See `docs/ARCHITECTURE.md`.
 - Every user-visible string goes through `useT()` with keys in `web/lib/i18n/en.ts` and `ur.ts`.
   Use logical CSS (`ms-`, `me-`, `ps-`, `start-`, `end-`, `text-start`) so RTL works.
 - Colours come from tokens (`bg-bg`, `text-fg`, `bg-copper`, …). Never hard-code hex in components.

@@ -26,6 +26,8 @@ export default defineConfig({
     : {
         command: `npm run build && npm run start -- -p ${PORT}`,
         url: baseURL,
+        // Always demo data, whatever .env.local says: the test must never touch a live project.
+        env: { NEXT_PUBLIC_DATA_MODE: "demo" },
         timeout: 300_000,
         reuseExistingServer: !process.env.CI,
       },

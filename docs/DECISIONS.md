@@ -167,3 +167,13 @@ Decisions made while building the web product without a live product owner. Each
     caller's folder. Reads use signed URLs that expire after an hour, created when the snapshot is
     built and only for pickups the user may see. The bucket has no storage policies, so nothing is
     reachable without a URL the server signed.
+47. **The live seed is the demo seed.** `npm run db:seed` writes the same generated data, with each
+    readable id turned into a fixed UUID. It refuses to run on a project that already has people
+    unless `--reset` is given. Seeded emails use the reserved `.test` domain so no real inbox is
+    ever contacted; an optional `SEED_DEMO_PASSWORD` makes the four demo accounts usable.
+48. **The first admin comes from a script** (`npm run db:promote`), run by whoever holds the secret
+    key, because no screen should be able to create an admin without one.
+49. **The Playwright test always runs in demo mode**, so it can never write to a live project.
+50. **The token's role is repaired at sign-in.** If sign-up is interrupted after the profile is saved,
+    or an account is promoted, the next visit to the sign-in page makes the token match the database.
+    Otherwise the proxy and the sign-in page would send the user back and forth.

@@ -25,7 +25,9 @@ export async function executeAction(name: string, args: unknown[]): Promise<Comm
   if (outcome.ok && name === "admin.setUserStatus") {
     const [userId, status] = args as [string, "active" | "suspended"];
     // A suspended account cannot refresh its session or sign in again.
-    await adminClient().auth.admin.updateUserById(userId, { ban_duration: status === "suspended" ? "876000h" : "none" });
+    const { error } = await adminClient().auth.admin.updateUserById(userId, { ban_duration: status === "suspended" ? "876000h" : "none" });
+    // The profile status already blocks every command and snapshot, so this is not fatal.
+    if (error) console.error("[reloop] auth ban update failed", error.message);
   }
   return outcome;
 }

@@ -27,11 +27,26 @@ function authCode(error: AuthError, fallback: string): string {
   return fallback;
 }
 
+/**
+ * Makes the role in the session token match the database. They can differ if sign-up was
+ * interrupted or the account was promoted; the proxy would then bounce the user around.
+ */
+async function syncRole(actor: { id: string; role: string }): Promise<void> {
+  const supabase = await sessionClient();
+  const { data } = await supabase.auth.getClaims();
+  if ((data?.claims.app_metadata as { role?: string } | undefined)?.role === actor.role) return;
+  const { error } = await adminClient().auth.admin.updateUserById(actor.id, { app_metadata: { role: actor.role } });
+  if (error) throw error;
+  const refreshed = await supabase.auth.refreshSession();
+  if (refreshed.error) throw refreshed.error;
+}
+
 /** Where a signed-in user goes next: their app, or the profile step if they have no profile yet. */
 async function nextStep(): Promise<Result<{ next: string }>> {
   const actor = await currentActor();
   if (!actor) return { ok: true, next: "profile" };
   if (actor.status !== "active") return { ok: false, code: "suspended" };
+  await syncRole(actor);
   return { ok: true, next: actor.role === "partner" ? "partner" : `/${actor.role}` };
 }
 
@@ -85,21 +100,21 @@ export async function completeProfile(input: ProfileInput): Promise<Result<{ nex
   const parsed = profileSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: firstErrorCode(parsed.error) };
 
-  const admin = adminClient();
-  const store = new SupabaseStore(admin);
+  const supabase = await sessionClient();
+  // Password first: if it is refused, nothing has been created and the form can be sent again.
+  if (parsed.data.password) {
+    const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+    // same_password: a retry after an interrupted attempt already set it.
+    if (error && error.code !== "same_password") return { ok: false, code: authCode(error, "server_error") };
+  }
+
+  const store = new SupabaseStore(adminClient());
   const created = await executeTrusted(store, "account.register", [registerInputFor(user.id, parsed.data)], null);
   if (!created.ok) return created;
   await store.apply([{ table: "profiles", op: "update", row: { id: user.id, email: user.email } }], { actor: user.id, action: "account.email", args: null, entities: [] });
 
-  await admin.auth.admin.updateUserById(user.id, { app_metadata: { role: parsed.data.role } });
-  const supabase = await sessionClient();
-  if (parsed.data.password) {
-    const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
-    if (error) return { ok: false, code: authCode(error, "password_short") };
-  }
-  // Re-issue the session so its token carries the new role claim.
-  await supabase.auth.refreshSession();
-  return { ok: true, next: `/${parsed.data.role}` };
+  // Puts the role into the token; if this fails, the next sign-in repeats it.
+  return nextStep();
 }
 
 /** Sets or changes the signed-in user's password (for email + password sign-in). */

@@ -62,6 +62,8 @@ export function LiveSignIn({ next }: { next?: string }) {
         if (s.next === "profile" || s.next === "partner") setStep(s.next);
         else window.location.assign(safeNext(next, s.next));
       } else setStep("email");
+    }).catch(() => {
+      if (!cancelled) setStep("email");
     });
     return () => {
       cancelled = true;
